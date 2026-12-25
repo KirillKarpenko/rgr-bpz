@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv*/
+.pytest_cache/
+*.db-journal
+.env
+.env.local
+*.db
+app.pid
+app_stdout.log
+*.log
+report/build/report.docx
+report/build/report.pdf

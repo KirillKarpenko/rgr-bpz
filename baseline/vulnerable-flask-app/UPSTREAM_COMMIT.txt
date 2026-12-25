@@ -1,0 +1,2 @@
+Upstream: https://github.com/we45/vulnerable-flask-app
+Commit: b6a4f97afd466e83e1f60781494252dec1c37039 (2021-05-11)

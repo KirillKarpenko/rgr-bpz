@@ -1,0 +1,15 @@
+HTTP/1.1 404 NOT FOUND
+Content-Length: 461
+Content-Type: text/html; charset=utf-8
+Server: TornadoServer/4.5.1
+
+<html>
+                        <head>
+                        <title>Error</title>
+                        </head>
+                        <body>
+                        <h1>Oops Error Occurred</h1>
+                        <h3>(sqlite3.OperationalError) unrecognized token: "'a'';" [SQL: u"SELECT first_name, last_name, username FROM customer WHERE username = 'a'';"]</h3>
+                        </body>
+                        </html>
+                        

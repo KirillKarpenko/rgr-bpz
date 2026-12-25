@@ -1,0 +1,50 @@
+--- customer id=1 ---
+{
+  "cc_num": "6011759770900640", 
+  "email": "michael55@hotmail.com", 
+  "firstname": "Nathan", 
+  "id": 1, 
+  "lastname": "Young", 
+  "username": "millerjessica"
+}
+
+--- customer id=2 ---
+{
+  "cc_num": "3088793192304391", 
+  "email": "brittanyhill@hotmail.com", 
+  "firstname": "Kara", 
+  "id": 2, 
+  "lastname": "Kemp", 
+  "username": "martineznorma"
+}
+
+--- customer id=3 ---
+{
+  "cc_num": "3337073732822189", 
+  "email": "hallrobert@gmail.com", 
+  "firstname": "Monica", 
+  "id": 3, 
+  "lastname": "Gray", 
+  "username": "olsoncaitlin"
+}
+
+--- customer id=4 ---
+{
+  "cc_num": "3112412767783729", 
+  "email": "jenkinstracy@hotmail.com", 
+  "firstname": "Elizabeth", 
+  "id": 4, 
+  "lastname": "Flores", 
+  "username": "dleon"
+}
+
+--- customer id=5 ---
+{
+  "cc_num": "4188137348925", 
+  "email": "yangcody@yahoo.com", 
+  "firstname": "Shaun", 
+  "id": 5, 
+  "lastname": "Sawyer", 
+  "username": "gwagner"
+}
+

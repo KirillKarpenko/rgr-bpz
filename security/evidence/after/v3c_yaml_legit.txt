@@ -1,0 +1,46 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.13.18
+Date: Tue, 22 Dec 2026 12:43:51 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 726
+Connection: close
+
+<html>
+<head>
+    <title>Website</title>
+<style>
+@import url(http://fonts.googleapis.com/css?family=Amatic+SC:700);
+ 
+body{
+    text-align: center;    
+}
+h1{
+    font-family: 'Amatic SC', cursive;
+    font-weight: normal;
+    color: #FF4500;
+    font-size: 2.5em;
+}
+ 
+</style>
+ 
+</head>
+<body>
+ 
+ 
+<div class="block1">
+<form action = "/uploader" method = "POST" enctype = "multipart/form-data">
+	<h1>Result</h1>
+  	<h2>Here is an interesting quote for you: </h2>
+  	<p>
+		{&#34;name&#34;: &#34;Test&#34;, &#34;value&#34;: 42}
+  	</p>
+<!--      
+         <input type = "file" name = "file" />
+         <input type = "submit"/>
+
+<img src="http://www.naturalprogramming.com/images/smilingpython.gif">-->
+</div>
+
+ 
+</body>
+</html>

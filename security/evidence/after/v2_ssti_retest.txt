@@ -1,0 +1,31 @@
+Status 404
+
+<html>
+<head>
+    <title>Website</title>
+<style>
+@import url(http://fonts.googleapis.com/css?family=Amatic+SC:700);
+ 
+body{
+    text-align: center;    
+}
+h1{
+    font-family: 'Amatic SC', cursive;
+    font-weight: normal;
+    color: #FF4500;
+    font-size: 2.5em;
+}
+ 
+</style>
+ 
+</head>
+<body>
+ 
+<div class="block1">
+    <h1>Сторінку не знайдено</h1>
+    <h3>Запитаний ресурс не існує.</h3>
+</div>
+
+ 
+</body>
+</html>

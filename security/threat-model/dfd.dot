@@ -1,0 +1,63 @@
+digraph DFD {
+  rankdir=LR;
+  fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  labelloc="t";
+  label="DFD рівня 1 — Vulnerable Flask App (варіант 10)\nПунктирні прямокутники — межі довіри";
+
+  // External entities
+  node [shape=box, style=filled, fillcolor="#FDEBD0", peripheries=1];
+  Attacker [label="Зовнішній користувач /\nзловмисник"];
+  LegitUser [label="Легітимний клієнт\n(REST-споживач)"];
+
+  subgraph cluster_internet {
+    label="Межа довіри №1: Інтернет / недовірена мережа";
+    style=dashed; color="#C0392B"; fontcolor="#C0392B";
+    Attacker; LegitUser;
+  }
+
+  subgraph cluster_dmz {
+    label="Межа довіри №2: DMZ застосунку (контейнер Flask/Tornado, порт 5050)";
+    style=dashed; color="#2874A6"; fontcolor="#2874A6";
+
+    node [shape=ellipse, style=filled, fillcolor="#D6EAF8"];
+    AuthP   [label="P1 Автентифікація\n(/login)"];
+    RegP    [label="P2 Реєстрація\n(/register/user,\n/register/customer)"];
+    SearchP [label="P3 Пошук клієнтів\n(/search)"];
+    FetchP  [label="P4 Отримання картки\nклієнта (/fetch/customer,\n/get/<id>)"];
+    DocP    [label="P5 Обробка DOCX\n(/xxe_uploader)"];
+    YamlP   [label="P6 Обробка YAML\n(/yaml_hammer)"];
+    ErrP    [label="P7 Обробник помилок\n(404 / виключення)"];
+  }
+
+  subgraph cluster_data {
+    label="Межа довіри №3: Сховище даних (файлова система контейнера)";
+    style=dashed; color="#1E8449"; fontcolor="#1E8449";
+    node [shape=cylinder, style=filled, fillcolor="#D5F5E3"];
+    DB [label="D1 SQLite\ntest.db\n(User, Customer: PII, CCN)"];
+    FS [label="D2 Локальна ФС\n/Files (завантажені\nDOCX/YAML)"];
+  }
+
+  // Data flows crossing trust boundary 1 -> 2
+  Attacker -> AuthP [label="F1 POST username/password"];
+  Attacker -> RegP  [label="F2 POST JSON (реєстрація)"];
+  LegitUser -> SearchP [label="F3 POST {Authorization, search}"];
+  LegitUser -> FetchP  [label="F4 POST/GET {Authorization, id}"];
+  Attacker -> DocP  [label="F5 multipart DOCX"];
+  Attacker -> YamlP [label="F6 multipart YAML"];
+  Attacker -> ErrP  [label="F7 довільний URL /\nexception message"];
+
+  AuthP -> DB [label="F8 SELECT user WHERE\nusername,password"];
+  RegP -> DB  [label="F9 INSERT user/customer"];
+  SearchP -> DB [label="F10 RAW SQL (string-\nformatted) SELECT"];
+  FetchP -> DB  [label="F11 SELECT customer\nBY id (ORM)"];
+  DocP -> FS   [label="F12 save() + parse\npython-docx (XML)"];
+  YamlP -> FS  [label="F13 save() + yaml.load()"];
+
+  AuthP -> Attacker [label="F14 JWT (HS256,\nSECRET_KEY_HMAC)", color="#B03A2E"];
+  SearchP -> LegitUser [label="F15 JSON результат"];
+  FetchP -> LegitUser  [label="F16 JSON PII+CCN"];
+  ErrP -> Attacker [label="F17 HTML, що містить\nвідрендерений шаблон", color="#B03A2E"];
+  YamlP -> Attacker [label="F18 HTML з результатом\nдесеріалізації", color="#B03A2E"];
+}

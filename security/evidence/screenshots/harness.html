@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>harness</title>
+<style>
+  html,body{margin:0;padding:0;background:#1e1e1e;}
+  body{color:#d4d4d4;font-family:"Consolas","Courier New",monospace;font-size:16px;padding:20px 24px;}
+  .lbl{color:#6a9955;margin-top:16px;font-weight:bold;}
+  .lbl:first-child{margin-top:0;}
+  .req{color:#569cd6;}
+  .hdr{color:#ce9178;}
+  .ok{color:#4ec9b0;font-weight:bold;}
+  .err{color:#f44747;font-weight:bold;}
+  pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0 0;line-height:1.35;}
+  .sep{border-top:1px solid #3c3c3c;margin:14px 0;}
+</style></head>
+<body><div id="out">...</div>
+<script>
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+async function runJson(method, url, headers, bodyObj){
+  const out = document.getElementById('out');
+  let html = '<div class="lbl">&#36; Запит (Request)</div>';
+  html += '<div class="req">' + esc(method) + ' ' + esc(url) + '</div>';
+  const hdrs = Object.assign({'Content-Type':'application/json'}, headers||{});
+  html += '<pre class="hdr">' + Object.entries(hdrs).map(([k,v])=>esc(k)+': '+esc(v)).join('\n') + '</pre>';
+  if (bodyObj) html += '<pre>' + esc(JSON.stringify(bodyObj)) + '</pre>';
+  html += '<div class="sep"></div>';
+  let resp, text;
+  try {
+    resp = await fetch(url, {method, headers: hdrs, body: bodyObj?JSON.stringify(bodyObj):undefined});
+    text = await resp.text();
+  } catch(e) { text = 'FETCH ERROR: ' + e; }
+  html += '<div class="lbl">&#36; Відповідь (Response)</div>';
+  const cls = (resp && resp.ok) ? 'ok' : 'err';
+  html += '<div class="' + cls + '">HTTP ' + (resp? resp.status : '???') + '</div>';
+  try { text = JSON.stringify(JSON.parse(text), null, 2); } catch(e) {}
+  html += '<pre>' + esc(text) + '</pre>';
+  out.innerHTML = html;
+  window.__done = true;
+}
+
+async function runUpload(url, headers, filename, content, mime){
+  const out = document.getElementById('out');
+  const fd = new FormData();
+  fd.append('file', new Blob([content], {type: mime||'text/plain'}), filename);
+  let html = '<div class="lbl">&#36; Запит (Request)</div>';
+  html += '<div class="req">POST ' + esc(url) + '</div>';
+  const hdrs = headers||{};
+  if (Object.keys(hdrs).length) html += '<pre class="hdr">' + Object.entries(hdrs).map(([k,v])=>esc(k)+': '+esc(v)).join('\n') + '</pre>';
+  html += '<pre class="hdr">Content-Type: multipart/form-data; file=' + esc(filename) + '</pre>';
+  html += '<pre>' + esc(content) + '</pre>';
+  html += '<div class="sep"></div>';
+  let resp, text;
+  try {
+    resp = await fetch(url, {method:'POST', headers: hdrs, body: fd});
+    text = await resp.text();
+  } catch(e) { text = 'FETCH ERROR: ' + e; }
+  html += '<div class="lbl">&#36; Відповідь (Response)</div>';
+  const cls = (resp && resp.ok) ? 'ok' : 'err';
+  html += '<div class="' + cls + '">HTTP ' + (resp? resp.status : '???') + '</div>';
+  try {
+    text = JSON.stringify(JSON.parse(text), null, 2);
+  } catch(e) {
+    if (/^\s*<!DOCTYPE html>|^\s*<html/i.test(text)) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = text;
+      tmp.querySelectorAll('style,script,head,title').forEach(e => e.remove());
+      const block = tmp.querySelector('.block1') || tmp;
+      text = (block.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+    }
+  }
+  html += '<pre>' + esc(text) + '</pre>';
+  out.innerHTML = html;
+  window.__done = true;
+}
+
+async function runRaw(method, url, headers, bodyObj){
+  // Показує СИРУ відповідь сервера (вже згенеровану HTML-сторінку з
+  // виконаним на сервері Jinja2-шаблоном) так, як її побачив би браузер,
+  // що відкрив цю відповідь напряму.
+  let resp, text;
+  try {
+    resp = await fetch(url, {method, headers: Object.assign({'Content-Type':'application/json'}, headers||{}),
+                              body: bodyObj?JSON.stringify(bodyObj):undefined});
+    text = await resp.text();
+  } catch(e) { text = '<pre>FETCH ERROR: ' + e + '</pre>'; }
+  document.open(); document.write(text); document.close();
+  window.__done = true;
+}
+window.runJson = runJson;
+window.runUpload = runUpload;
+window.runRaw = runRaw;
+</script></body></html>

@@ -1,0 +1,20 @@
+# Ізольоване розгортання виправленої версії.
+# Запуск: cp .env.example .env && <заповнити .env> && docker compose -f fixed/docker-compose.yml up --build
+
+services:
+  vulnerable-flask-app-fixed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vfa-fixed
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:5051:5050"
+    networks:
+      - isolated_net
+    restart: "no"
+
+networks:
+  isolated_net:
+    internal: true

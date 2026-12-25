@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Length: 40
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3ZTQ1IiwiaWF0IjoxNzk3OTQyODIxLCJ1c2VyIjoiYWRtaW4iLCJleHAiOjE3OTc5NTcyMjEsIm5iZiI6MTc5Nzk0MjgyMX0.v7Xr7eUg_GMgUiPXwRqXEDRXDwGFwiPrB7od8s6dz_k
+Server: TornadoServer/4.5.1
+
+{"Authenticated": true, "User": "admin"}

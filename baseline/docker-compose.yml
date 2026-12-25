@@ -1,0 +1,27 @@
+# Ізольоване розгортання baseline (вразливої) версії для цілей аудиту.
+# Мережа isolated_net оголошена як internal: true -- контейнер НЕ має
+# маршруту до зовнішніх мереж (вимога методики, Етап 1).
+#
+# Запуск:  docker compose -f baseline/docker-compose.yml up --build
+# Застосунок буде доступний ЛИШЕ з хоста аудитора: http://127.0.0.1:5050
+#
+# УВАГА: цей образ навмисно містить 5 підтверджених критичних/високих
+# вразливостей (див. security/evidence/manual_verification.md). Не
+# розгортати поза ізольованим середовищем аудиту, не публікувати порт
+# назовні, не використовувати реальні дані.
+
+services:
+  vulnerable-flask-app:
+    build:
+      context: ./vulnerable-flask-app
+      dockerfile: Dockerfile
+    container_name: vfa-baseline-audit
+    ports:
+      - "127.0.0.1:5050:5050"
+    networks:
+      - isolated_net
+    restart: "no"
+
+networks:
+  isolated_net:
+    internal: true

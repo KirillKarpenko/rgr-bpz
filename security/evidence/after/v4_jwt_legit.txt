@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.13.18
+Date: Tue, 22 Dec 2026 12:43:58 GMT
+Content-Type: application/json
+Content-Length: 138
+Connection: close
+
+{"cc_num":"4987457048324967","email":"benjaminjohnson@yahoo.com","firstname":"Brianna","id":1,"lastname":"Henderson","username":"eric59"}

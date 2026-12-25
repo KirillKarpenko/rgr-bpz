@@ -1,0 +1,36 @@
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.13.18
+Date: Tue, 22 Dec 2026 12:43:51 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 451
+Connection: close
+
+<html>
+<head>
+    <title>Website</title>
+<style>
+@import url(http://fonts.googleapis.com/css?family=Amatic+SC:700);
+ 
+body{
+    text-align: center;    
+}
+h1{
+    font-family: 'Amatic SC', cursive;
+    font-weight: normal;
+    color: #FF4500;
+    font-size: 2.5em;
+}
+ 
+</style>
+ 
+</head>
+<body>
+ 
+<div class="block1">
+    <h1>Помилка обробки файлу</h1>
+    <h3>Некоректний формат YAML.</h3>
+</div>
+
+ 
+</body>
+</html>
